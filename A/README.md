@@ -19,7 +19,7 @@ The script is designed to handle multiple test cases, reading the number of test
 Run the script and enter the test cases manually when prompted:
 
 ```
-python mystic_waves.py
+python3 mystic_waves.py
 ```
 
 ### Example Input Sequence:
@@ -35,7 +35,7 @@ python mystic_waves.py
 Create a text file (e.g., `input.txt`) containing your test cases and pipe it into the script:
 
 ```
-python mystic_waves.py < input.txt
+python3 mystic_waves.py < input.txt
 ```
 
 Content of `input.txt`:
