@@ -6,9 +6,8 @@ This project is a single-page application built using React and TypeScript desig
 
 The core components of the solution are located within the `src` directory:
 
-| Syntax                | Description                                                                                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File                  | Description                                                                                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `App.tsx`             | Main Application Component. Determines the application's routing (`/login` or `/welcome`).                                                                  |
 | `pages/Login.tsx`     | The login form component. Handles user input for email and password, validates the inputs against predefined rules, and processes the authentication logic. |
 | `pages/Welcome.tsx`   | The dashboard component. Displays a welcome message and provides a logout button for the user to log out.                                                   |
