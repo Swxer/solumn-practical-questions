@@ -1,5 +1,5 @@
 MIN_X = 1
-MAX_N = 10
+MIN_N, MAX_N = 0, 10
 MIN_T, MAX_T = 1, 100
 
 class RangeError(ValueError):
@@ -30,7 +30,7 @@ def mystic_waves_solution():
         raise RangeError("Number of test cases must be between 1 and 100.")
     try:
       # For each test case, determine the total energy value
-      for i in range(t):
+      for _ in range(t):
 
         # Input for x, n
         user_input = input()
@@ -44,7 +44,7 @@ def mystic_waves_solution():
 
         if x < MIN_X:
             raise RangeError("x value must be at least 1.")
-        if not (0 <= n <= MAX_N):
+        if not (MIN_N <= n <= MAX_N):
             raise RangeError("n must between 0 and 10")
 
         # Even n results in 0 total energy, odd n results in x total energy
