@@ -1,93 +1,72 @@
-import time
-MIN_T, MAX_T = 1, 1000
-MIN_N, MAX_N = 1, 10**18
-PROPULSION_A = 4
-PROPULSION_B = 6
+def print_min_max_propulsion():
+    """
+    This function reads the number of test cases (t), and for each case, reads the
+    total number of propulsion units (n). It then calculates the minimum and
+    maximum total number of crafts (a + b) that adds up to n.
 
-class RangeError(ValueError):
-  """Custom exception for out-of-range input."""
-  pass
+    Expected Input Format:
+    t
+    n1
+    n2
+    ...
+    """
 
-class InputError(ValueError):
-  """Custom exception for input errors (e.g., wrong number of tokens)."""
-  pass
-
-def calculate_propulsion(n, main, leftover):
-  b = n // main
-  while b >= 0 and (n - main * b) % leftover != 0:
-    b -= 1
-  if b < 0:
-    return -1
-  a = (n - main * b) // leftover
-  return a + b
-
-def calculate_min_max_crafts(n):
-  """
-  Calculate the minimum and maximum number of crafts that can make up a total
-  of n propulsion units, using only Type A and Type B crafts.
-  """
-  if n % 2 != 0:
-    return -1
-
-  # Find minimum by using many 6's as possible 
-  min_crafts = calculate_propulsion(n, PROPULSION_B, PROPULSION_A)
-
-  # Find maximum by using many 4's as possible 
-  max_crafts = calculate_propulsion(n,PROPULSION_A, PROPULSION_B)
-
-  return min_crafts, max_crafts
-
-
-def cargocraft_fleet_solution():
-  """
-  This function reads the number of test cases (t), and for each case, reads the
-  total number of propulsion units (n). It then calculates the minimum and 
-  maximum total number of crafts (a + b) that adds up to n.
-
-  Expected Input Format:
-  t
-  n1
-  n2
-  ...
-  """
-  try:
     t = int(input())
 
-    if not (MIN_T <= t <= MAX_T):
-      raise RangeError("Number of test cases must be between 1 and 100.")
-    
-    try:
-      # For each test case, determine the total energy value
-      for i in range(t):
-        # start_time = time.time()
+    # For each test case, determine the total energy value
+    for i in range(t):
         n = int(input())
 
-        if not (MIN_N <= n <= MAX_N):
-          raise RangeError("n must between 1 and 10^18")
-        
         result = calculate_min_max_crafts(n)
+        min_crafts, max_crafts = result
 
-        # end_time = time.time() # End timer
-        # duration = (end_time - start_time) * 1000 # Convert to milliseconds
-
-        if result == -1:
-          print('-1')
+        if min_crafts == -1 or max_crafts == -1:
+            print("-1")
         else:
-          min_crafts, max_crafts = result
-          print(f'{min_crafts} {max_crafts}')
-
-        # print(f"Case {i+1} (N={n}) processed in {duration:.4f} ms")
+            print(f"{min_crafts} {max_crafts}")
 
 
-    except (RangeError) as e:
-      print(f"Error: {e}")
-    except ValueError:
-      print("Error: Please enter one integer value")
-    
-  except RangeError as e:
-    print(f"Error: {e}")
-  except ValueError:
-    print("Error: Number of test cases must be an integer.")
+def calculate_min_max_crafts(n: int) -> tuple[int, int]:
+    """
+    Calculate the minimum and maximum number of crafts that can make up a total
+    of n propulsion units, using only Type A and Type B crafts.
+    """
+    PROPULSION_A = 4
+    PROPULSION_B = 6
 
-if __name__ == '__main__':
-  cargocraft_fleet_solution()
+    min_crafts = calculate_propulsion(n, PROPULSION_B, PROPULSION_A)
+    max_crafts = calculate_propulsion(n, PROPULSION_A, PROPULSION_B)
+
+    return (min_crafts, max_crafts)
+
+
+def calculate_propulsion(n: int, main: int, leftover: int) -> int:
+    # The sum of propulsion A and propulsion B never results in an odd number.
+    if n % 2 != 0:
+        return -1
+
+    # Find the highest value that leaves a valid remainder.
+    count_main = n // main
+
+    remaining_units = 0
+
+    while count_main >= 0:
+        remaining_units = n - main * count_main
+
+        solution_found = remaining_units % leftover == 0
+        if solution_found:
+            break
+
+        count_main -= 1
+
+    # If count_main drops below zero without finding a solution, it's impossible.
+    if count_main < 0:
+        return -1
+
+    count_leftover = remaining_units // leftover
+
+    return count_leftover + count_main
+
+
+if __name__ == "__main__":
+    print_min_max_propulsion()
