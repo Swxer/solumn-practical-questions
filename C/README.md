@@ -49,7 +49,7 @@ npm run build
 yarn build
 ```
 
-The deployed version of this bundled application can be [visited here](steven-nguyen-login-app.netlify.app).
+The deployed version of this bundled application can be [visited here](https://steven-nguyen-login-app.netlify.app/).
 
 ## Validation Rules Implemented
 
