@@ -54,7 +54,7 @@ const Login = () => {
   };
 
   /**
-   * Validates password format and authenticates against MOCK_USERS.
+   * Validates password format and authenticates against mock_users.
    * Stores a simulated token in state upon success.
    *
    * @param email user input email

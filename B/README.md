@@ -35,7 +35,7 @@ python3 cargocraft_fleet.py
 Create a text file (e.g., `input.txt`) containing your test cases and pipe it into the script:
 
 ```
-python3 cargocraft_fleet.py < input_b.txt
+python3 cargocraft_fleet.py < input.txt
 ```
 
 Content of `input.txt`:

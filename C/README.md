@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Question C: Login Application (React & TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a single-page application built using React and TypeScript designed to simulate a secure login system. It implements client-side routing, user authentication state management, and strict field validation. The application leverages Material UI (MUI) for professional, modern styling.
 
-Currently, two official plugins are available:
+## Solutions Files
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The core components of the solution are located within the `src` directory:
 
-## React Compiler
+| Syntax                | Description                                                                                                                                                 |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| File                  | Description                                                                                                                                                 |
+| `App.tsx`             | Main Application Component. Determines the application's routing (`/login` or `/welcome`).                                                                  |
+| `pages/Login.tsx`     | The login form component. Handles user input for email and password, validates the inputs against predefined rules, and processes the authentication logic. |
+| `pages/Welcome.tsx`   | The dashboard component. Displays a welcome message and provides a logout button for the user to log out.                                                   |
+| `mock-data/Users.tsx` | Contains the simulated user data (emails and passwords) used to verify credentials during the login process.                                                |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
 
-## Expanding the ESLint configuration
+- Node.js (LTS recommended)
+- npm or yarn
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Setup and Execution
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+1. **Install Dependencies**: Navigate to the project directory and install the required packages, including Material UI (MUI) libraries.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+npm install
+# or
+yarn install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Run the Application**: Start the development server.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+npm run dev
+# or
+yarn dev
+```
+
+3. **Access the App**: The application will typically start on `http://localhost:5173` (or similar port). Open this URL in your browser.
+
+### Building and Deployment Access
+
+To create the optimized, bundled version for deployment (into the `dist` folder), run:
+
+```
+npm run build
+# or
+yarn build
+```
+
+The deployed version of this bundled application can be [visited here](steven-nguyen-login-app.netlify.app).
+
+## Validation Rules Implemented
+
+The `Login.tsx` component enforces the following rules:
+
+### Email Field
+
+- Must not be empty.
+- Must be a valid email format.
+- Must exist in the `mock-data/Users.tsx` list.
+
+### Password Field
+
+- Must be between 8–16 characters.
+- Must contain at least one:
+  - Uppercase letter
+  - Lowercase letter
+  - Number
+  - Symbol (special character)
+
+An error message is displayed if the email exists but the password is incorrect, or if any field fails validation.
