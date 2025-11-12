@@ -1,13 +1,13 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router";
 import Login from "./pages/Login";
-import Feed from "./pages/Feed";
+import Welcome from "./pages/Welcome";
 import "./App.css";
 
 const App = () => {
   return (
     <Router>
       <Routes>
-        <Route path="/feed" element={<Feed />} />
+        <Route path="/feed" element={<Welcome />} />
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<Login />} />
       </Routes>

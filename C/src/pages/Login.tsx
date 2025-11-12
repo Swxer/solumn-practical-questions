@@ -9,7 +9,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { mock_users } from "../mock-data/users";
+import { mock_users } from "../mock-data/Users";
 
 const Login = () => {
   const [showErrorMessage, setShowErrorMessage] = React.useState(false);
@@ -78,8 +78,8 @@ const Login = () => {
       throw new Error("The email exists, but the password is incorrect.");
     }
 
-    // Create Token and Save Session
-    const simulatedToken = `${userByEmail.email}-${Date.now()}`;
+    // This could be a JWT
+    const simulatedToken = `${userByEmail.email}`;
 
     // Storing token and user info in localStorage (persistence)
     localStorage.setItem("userToken", simulatedToken);
@@ -221,7 +221,7 @@ const Login = () => {
                 >
                   Forgot password?
                 </Typography>
-                <Link to="/register">{"Reset Password"}</Link>
+                <Link to="/">{"Reset Password"}</Link>
               </Grid>
             </Grid>
           </Box>

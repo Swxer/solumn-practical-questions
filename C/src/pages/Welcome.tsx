@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Button, Container, Grid, Typography } from "@mui/material";
 
-const Feed = () => {
+const Welcome = () => {
   const [email, setEmail] = React.useState("");
   const navigate = useNavigate();
 
@@ -93,4 +93,4 @@ const Feed = () => {
   );
 };
 
-export default Feed;
+export default Welcome;
